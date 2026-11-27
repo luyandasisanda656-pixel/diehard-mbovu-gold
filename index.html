@@ -130,7 +130,7 @@
       document.getElementById("loginErr").innerText = "Invalid License Key.";
       return;
     }
-    const lic = data;
+    const lic = data.at(0);
     if (new Date(lic.expires_at) < new Date()) {
       document.getElementById("loginErr").innerText = "This License Key has expired.";
       return;
@@ -163,7 +163,7 @@
       method: "PATCH",
       body: JSON.stringify({ status: newStatus })
     });
-    if (updated && updated.length > 0) renderDashboard(updated);
+    if (updated && updated.length > 0) renderDashboard(updated.at(0));
   }
 
   function logout() {
