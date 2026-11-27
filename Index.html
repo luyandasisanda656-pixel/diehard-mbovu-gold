@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090b10" />
+  <title>DIE HARD MBOVU GOLD EA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: radial-gradient(circle at top, #231c0e 0%, #080a0f 72%); color: #f5f5f7; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
+    .header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgba(244,201,93,0.16); }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; letter-spacing: 1px; color: #f4c95d; font-size: 14px; }
+    .badge { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: rgba(244,201,93,0.15); color: #f4c95d; border: 1px solid rgba(244,201,93,0.3); }
+    .card { background: linear-gradient(180deg, rgba(26, 28, 38, 0.92) 0%, rgba(14, 16, 23, 0.96) 100%); border: 1px solid rgba(244, 201, 93, 0.22); border-radius: 24px; padding: 26px 22px; margin: 16px 0; box-shadow: 0 20px 50px rgba(0,0,0,0.65); }
+    .emblem { width: 78px; height: 78px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle, rgba(244,201,93,0.28) 0%, rgba(244,201,93,0.04) 70%); border: 1.5px solid rgba(244,201,93,0.45); display: flex; align-items: center; justify-content: center; font-size: 34px; box-shadow: 0 0 28px rgba(244,201,93,0.22); }
+    .hero-title { text-align: center; font-size: 21px; font-weight: 900; letter-spacing: 1.5px; color: #fff; margin-bottom: 4px; }
+    .hero-sub { text-align: center; font-size: 12px; color: #9ca3af; margin-bottom: 20px; }
+    .status-pill { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 800; margin: 14px 0 26px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 14px #ef4444; }
+    .dot.running { background: #22c55e; box-shadow: 0 0 16px #22c55e; }
+    .controls { display: flex; justify-content: center; gap: 32px; margin: 14px 0 26px; }
+    .ctrl-btn { width: 88px; height: 88px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.14); background: #12151e; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+    .ctrl-btn.start.active { border-color: #22c55e; box-shadow: 0 0 26px rgba(34,197,94,0.45); color: #22c55e; }
+    .ctrl-btn.stop.active { border-color: #ef4444; box-shadow: 0 0 26px rgba(239,68,68,0.45); color: #ef4444; }
+    .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
+    .info-label { color: #9ca3af; }
+    .info-val { font-weight: 700; color: #f3f4f6; }
+    input, select { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(244,201,93,0.35); background: #0c0e15; color: #fff; font-size: 15px; margin-bottom: 12px; outline: none; }
+    .primary-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, #f4c95d, #c98b1e); color: #111; font-weight: 900; font-size: 14px; letter-spacing: 0.5px; cursor: pointer; }
+    .nav { display: flex; justify-content: space-around; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .nav button { background: none; border: none; color: #9ca3af; font-size: 13px; font-weight: 700; cursor: pointer; padding: 8px 16px; }
+    .nav button.active { color: #f4c95d; }
+    .hidden { display: none; }
+    .key-item { background: #0c0e15; border: 1px solid rgba(244,201,93,0.16); border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 12px; }
+    .mini-btn { padding: 6px 10px; border-radius: 8px; border: none; font-weight: 800; font-size: 11px; cursor: pointer; margin-right: 6px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand">🐂 DIE HARD MBOVU GOLD EA</div>
+    <div class="badge">V5.1 CLOUD</div>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="card">
+    <div class="emblem">👑</div>
+    <div class="hero-title">ACTIVATE LICENSE</div>
+    <div class="hero-sub">Enter your License Key to control your MT5 VPS</div>
+    <input type="text" id="keyInput" placeholder="e.g. PRO-TEST-2026" />
+    <button class="primary-btn" onclick="loginWithKey()">CONNECT LICENSE KEY</button>
+    <p id="loginErr" style="color:#ef4444;font-size:12px;text-align:center;margin-top:10px;"></p>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashView" class="card hidden">
+    <div class="emblem">🐂</div>
+    <div class="hero-title">DIE HARD MBOVU EA</div>
+    <div class="hero-sub">Powered by Mbovu Cloud VPS</div>
+
+    <div class="status-pill">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">Stopped</span>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn start" id="btnStart" onclick="setBotStatus('RUNNING')">▶<br>Start</button>
+      <button class="ctrl-btn stop" id="btnStop" onclick="setBotStatus('STOPPED')">■<br>Stop</button>
+    </div>
+
+    <div class="info-row"><span class="info-label">License Key</span><span class="info-val" id="dispKey">-</span></div>
+    <div class="info-row"><span class="info-label">Locked MT5 Account</span><span class="info-val" id="dispAcc">Waiting for MT5...</span></div>
+    <div class="info-row"><span class="info-label">Expiry Date</span><span class="info-val" id="dispExp">-</span></div>
+    <button style="margin-top:14px;width:100%;padding:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#9ca3af;border-radius:10px;font-size:12px;" onclick="logout()">Switch License Key</button>
+  </div>
+
+  <!-- ADMIN VIEW -->
+  <div id="adminView" class="card hidden">
+    <div class="hero-title" style="font-size:18px;">ADMIN KEY GENERATOR</div>
+    <div class="hero-sub">Generate, Lock & Manage Client Keys</div>
+    <div id="adminLockBox">
+      <input type="password" id="adminPin" placeholder="Enter Admin PIN (2026)" />
+      <button class="primary-btn" onclick="unlockAdmin()">UNLOCK ADMIN PANEL</button>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <select id="planDays">
+        <option value="3">3-Day Trial Key</option>
+        <option value="7">7-Day Weekly Key</option>
+        <option value="30" selected>30-Day Monthly Key</option>
+        <option value="365">365-Day VIP Key</option>
+      </select>
+      <button class="primary-btn" onclick="createNewKey()">+ GENERATE NEW CLIENT KEY</button>
+      <div id="keysList" style="margin-top:14px;max-height:260px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button id="navHome" class="active" onclick="showTab('home')">🏠 Home</button>
+    <button id="navAdmin" onclick="showTab('admin')">🔑 Admin Keys</button>
+  </div>
+
+<script>
+  const SUPABASE_URL = "https://supabase.co";
+  const SUPABASE_KEY = "sb_publishable_KdGXEjPoYOFDNBB5n23EXA_LHAMJi2-";
+  const ADMIN_PIN = "2026";
+
+  let currentKey = localStorage.getItem("ea_license_key") || "";
+  let adminUnlocked = false;
+
+  async function sbFetch(path, options = {}) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+      ...options,
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+        ...(options.headers || {})
+      }
+    });
+    return res.json();
+  }
+
+  async function loginWithKey() {
+    const val = document.getElementById("keyInput").value.trim().toUpperCase();
+    if (!val) return;
+    document.getElementById("loginErr").innerText = "Connecting to Mbovu Cloud...";
+    const data = await sbFetch(`licenses?license_key=eq.${encodeURIComponent(val)}&select=*`);
+    if (!data || data.length === 0) {
+      document.getElementById("loginErr").innerText = "Invalid License Key.";
+      return;
+    }
+    const lic = data;
+    if (new Date(lic.expires_at) < new Date()) {
+      document.getElementById("loginErr").innerText = "This License Key has expired.";
+      return;
+    }
+    currentKey = val;
+    localStorage.setItem("ea_license_key", val);
+    document.getElementById("loginErr").innerText = "";
+    renderDashboard(lic);
+  }
+
+  function renderDashboard(lic) {
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("adminView").classList.add("hidden");
+    document.getElementById("dashView").classList.remove("hidden");
+
+    document.getElementById("dispKey").innerText = lic.license_key;
+    document.getElementById("dispAcc").innerText = lic.mt5_account && lic.mt5_account != 0 ? lic.mt5_account : "Unbound (Locks on MT5 run)";
+    document.getElementById("dispExp").innerText = new Date(lic.expires_at).toLocaleDateString();
+
+    const isRunning = lic.status === "RUNNING";
+    document.getElementById("statusText").innerText = isRunning ? "Running" : "Stopped";
+    document.getElementById("statusDot").className = isRunning ? "dot running" : "dot";
+    document.getElementById("btnStart").className = isRunning ? "ctrl-btn start active" : "ctrl-btn start";
+    document.getElementById("btnStop").className = !isRunning ? "ctrl-btn stop active" : "ctrl-btn stop";
+  }
+
+  async function setBotStatus(newStatus) {
+    if (!currentKey) return;
+    const updated = await sbFetch(`licenses?license_key=eq.${encodeURIComponent(currentKey)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status: newStatus })
+    });
+    if (updated && updated.length > 0) renderDashboard(updated);
+  }
+
+  function logout() {
+    localStorage.removeItem("ea_license_key");
+    currentKey = "";
+      
